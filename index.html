@@ -162,6 +162,16 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:25px}
   </div>
  </div>
  <div class="card">
+  <div class="columns">
+  <div class="card">
+    <h2>Prochains rendez-vous</h2>
+    <div id="dashEvents" class="empty">Aucun rendez-vous à venir.</div>
+  </div>
+  <div class="card">
+    <h2>Progression des projets</h2>
+    <div id="dashProjects" class="empty">Aucun projet pour le moment.</div>
+  </div>
+</div>
   <h2>Accès rapide</h2>
   <div class="quick">
    <button class="btn" onclick="navigate('tasks')">+ Nouvelle tâche</button>
@@ -327,6 +337,25 @@ function render(){
  document.getElementById('budgetHint').textContent=db.budget?'Budget utilisé : '+Math.round(exp/db.budget*100)+' %':'Définissez votre budget mensuel dans Finance.';
  document.getElementById('dashTasks').innerHTML=db.tasks.filter(t=>!t.done).slice(0,5).map(t=>row(esc(t.name),esc(t.date||'Sans échéance'),`<span class="tag">${esc(t.priority)}</span>`)).join('')||'<div class="empty">Aucune priorité pour le moment.</div>';
  document.getElementById('taskList').innerHTML=db.tasks.map(t=>row(esc(t.name),esc(t.date||'Sans échéance')+' · '+esc(t.priority),`<button onclick="toggleTask('${t.id}')">${t.done?'↶':'✓'}</button><button onclick="editText('tasks','${t.id}','name')">✎</button><button onclick="remove('tasks','${t.id}')">×</button>`,t.done)).join('')||'<div class="empty">Aucune tâche enregistrée.</div>';
+ const todayKey=new Date().toISOString().slice(0,10);
+ const upcoming=db.events.filter(e=>e.date>=todayKey)
+ .sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+
+ document.getElementById('dashEvents').innerHTML=
+ upcoming.slice(0,4).map(e=>row(
+ esc(e.name),
+ esc(e.date)+' · '+esc(e.time||'Heure non définie')
+ )).join('')||'<div class="empty">Aucun rendez-vous à venir.</div>';
+
+ document.getElementById('dashProjects').innerHTML=
+ db.projects.slice(0,4).map(p=>`
+ <div class="item">
+ <div class="item-main">
+ <strong>${esc(p.name)}</strong>
+ <div class="progress"><span style="width:${p.progress}%"></span></div>
+ <small>${p.progress}% terminé</small>
+ </div>
+ </div>`).join('')||'<div class="empty">Aucun projet pour le moment.</div>'; 
  document.getElementById('moneyList').innerHTML=db.money.map(m=>row(esc(m.name),m.type==='income'?'Revenu':'Dépense',`<strong style="color:${m.type==='income'?'var(--green)':'var(--red)'}">${m.type==='income'?'+':'−'}${money(m.amount)}</strong><button onclick="remove('money','${m.id}')">×</button>`)).join('')||'<div class="empty">Aucune opération enregistrée.</div>';
  document.getElementById('financeChart').innerHTML=`<div class="metric">${money(exp)}</div><p class="muted">Dépenses cumulées</p><div class="progress"><span style="width:${db.budget?Math.min(100,exp/db.budget*100):0}%"></span></div>`;
  document.getElementById('eventList').innerHTML=[...db.events].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(e=>row(esc(e.name),esc(e.date)+' · '+esc(e.time||'Heure non définie'),`<button onclick="editText('events','${e.id}','name')">✎</button><button onclick="remove('events','${e.id}')">×</button>`)).join('')||'<div class="empty">Aucun événement prévu.</div>';
