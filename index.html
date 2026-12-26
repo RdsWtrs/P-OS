@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PERSONAL OS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131a;color:#f4f5f8;font-family:Arial,sans-serif}
+header{padding:25px;background:#191e29;border-bottom:1px solid #303747}
+header h1{margin:0;font-size:25px}
+header p{color:#929caf;margin-bottom:0}
+main{max-width:900px;margin:auto;padding:20px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+button{background:#252d3b;color:white;border:1px solid #394459;padding:12px 15px;border-radius:10px;cursor:pointer}
+button.active{background:#5268df}
+.card{background:#191e29;border:1px solid #303747;border-radius:14px;padding:20px;margin-bottom:15px}
+h2{font-size:21px}
+input{width:100%;padding:13px;border-radius:9px;border:1px solid #394459;background:#10131a;color:white;margin:8px 0}
+.action{background:#5268df;border:0;margin-top:8px}
+.item{padding:12px;border-bottom:1px solid #303747;display:flex;justify-content:space-between;gap:10px}
+small{color:#929caf}
+</style>
+</head>
+<body>
+<header>
+<h1>PERSONAL OS</h1>
+<p>Votre espace. Votre organisation.</p>
+</header>
+<main>
+<nav>
+<button class="active" onclick="show('home',this)">Accueil</button>
+<button onclick="show('tasks',this)">Tâches</button>
+<button onclick="show('budget',this)">Budget</button>
+<button onclick="show('calendar',this)">Planning</button>
+<button onclick="show('projects',this)">Projets</button>
+</nav>
+<section id="home">
+<div class="card">
+<small>TABLEAU DE BORD</small>
+<h2>Bienvenue dans votre espace.</h2>
+<p>Organisez votre quotidien simplement.</p>
+</div>
+<div class="card">
+<h2>Vos priorités</h2>
+<p id="summary">Commencez par ajouter une tâche.</p>
+</div>
+</section>
+<section id="tasks" hidden>
+<div class="card">
+<h2>Mes tâches</h2>
+<input id="taskInput" placeholder="Nouvelle tâche...">
+<button class="action" onclick="add('task')">Ajouter</button>
+<div id="taskList"></div>
+</div>
+</section>
+<section id="budget" hidden>
+<div class="card">
+<h2>Mon budget</h2>
+<input id="budgetInput" type="number" placeholder="Montant en euros">
+<button class="action" onclick="add('budget')">Ajouter une dépense</button>
+<div id="budgetList"></div>
+</div>
+</section>
+<section id="calendar" hidden>
+<div class="card">
+<h2>Mon planning</h2>
+<input id="eventInput" placeholder="Rendez-vous ou événement">
+<input id="eventDate" type="date">
+<button class="action" onclick="add('event')">Ajouter</button>
+<div id="eventList"></div>
+</div>
+</section>
+<section id="projects" hidden>
+<div class="card">
+<h2>Mes projets</h2>
+<input id="projectInput" placeholder="Nom du projet">
+<button class="action" onclick="add('project')">Ajouter un projet</button>
+<div id="projectList"></div>
+</div>
+</section>
+</main>
+<script>
+const data={task:[],budget:[],event:[],project:[]};
+function show(id,btn){
+document.querySelectorAll('main section').forEach(s=>s.hidden=true);
+document.getElementById(id).hidden=false;
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+function add(type){
+const fields={task:'taskInput',budget:'budgetInput',event:'eventInput',project:'projectInput'};
+const input=document.getElementById(fields[type]);
+const value=input.value.trim();
+if(!value)return;
+let label=value;
+if(type==='event'){
+const date=document.getElementById('eventDate').value;
+label+=(date?' — '+date:'');
+}
+if(type==='budget')label=value+' €';
+data[type].push(label);
+const list=document.getElementById(type+'List');
+const item=document.createElement('div');
+item.className='item';
+const span=document.createElement('span');
+span.textContent=label;
+const del=document.createElement('button');
+del.textContent='×';
+del.onclick=()=>{data[type]=data[type].filter(x=>x!==label);item.remove();update()};
+item.append(span,del);
+list.appendChild(item);
+input.value='';
+update();
+}
+function update(){
+document.getElementById('summary').textContent=data.task.length+' tâche(s) à traiter · '+data.project.length+' projet(s) en cours.';
+}
+</script>
+</body>
+</html>
