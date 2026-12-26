@@ -148,10 +148,30 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:25px}
    <div class="metric" id="noteCount">0</div><div class="muted">Notes enregistrées</div></div>
  </div>
  <div class="columns">
-  <div class="card">
-   <h2>Mes priorités</h2>
-   <div id="dashTasks" class="empty">Aucune tâche pour le moment.</div>
+  <div class="card"> <h2>Vue d’ensemble de la journée</h2>
+  <div class="grid">
+    <div>
+      <div class="muted">Tâches du jour</div>
+      <div class="metric" id="dayTasks">0</div>
+    </div>
+    <div>
+      <div class="muted">Rendez-vous</div>
+      <div class="metric" id="dayEvents">0</div>
+    </div>
+    <div>
+      <div class="muted">Tâches en retard</div>
+      <div class="metric" id="overdueTasks">0</div>
+    </div>
+    <div>
+      <div class="muted">Progression</div>
+      <div class="metric" id="dayProgress">0%</div>
+    </div>
   </div>
+  <div class="progress">
+    <span id="dayProgressBar" style="width:0%"></span>
+  </div>
+</div>
+   <h2>Mes priorités</h2>
   <div class="card">
    <h2>Activité financière</h2>
    <p class="muted">Dépenses enregistrées</p>
@@ -337,6 +357,27 @@ function render(){
  document.getElementById('budgetHint').textContent=db.budget?'Budget utilisé : '+Math.round(exp/db.budget*100)+' %':'Définissez votre budget mensuel dans Finance.';
  document.getElementById('dashTasks').innerHTML=db.tasks.filter(t=>!t.done).slice(0,5).map(t=>row(esc(t.name),esc(t.date||'Sans échéance'),`<span class="tag">${esc(t.priority)}</span>`)).join('')||'<div class="empty">Aucune priorité pour le moment.</div>';
  document.getElementById('taskList').innerHTML=db.tasks.map(t=>row(esc(t.name),esc(t.date||'Sans échéance')+' · '+esc(t.priority),`<button onclick="toggleTask('${t.id}')">${t.done?'↶':'✓'}</button><button onclick="editText('tasks','${t.id}','name')">✎</button><button onclick="remove('tasks','${t.id}')">×</button>`,t.done)).join('')||'<div class="empty">Aucune tâche enregistrée.</div>';
+
+ const now=new Date();
+ const localToday=now.getFullYear()+'-'+
+ String(now.getMonth()+1).padStart(2,'0')+'-'+
+ String(now.getDate()).padStart(2,'0');
+
+ const todayTasks=db.tasks.filter(t=>t.date===localToday);
+ const todayEvents=db.events.filter(e=>e.date===localToday);
+ const overdue=db.tasks.filter(t=>t.date&&t.date<localToday&&!t.done);
+
+ const completedToday=todayTasks.filter(t=>t.done).length;
+ const progressToday=todayTasks.length
+   ? Math.round(completedToday/todayTasks.length*100)
+   : 0;
+
+ document.getElementById('dayTasks').textContent=todayTasks.length;
+ document.getElementById('dayEvents').textContent=todayEvents.length;
+ document.getElementById('overdueTasks').textContent=overdue.length;
+ document.getElementById('dayProgress').textContent=progressToday+'%';
+ document.getElementById('dayProgressBar').style.width=progressToday+'%';
+
  const todayKey=new Date().toISOString().slice(0,10);
  const upcoming=db.events.filter(e=>e.date>=todayKey)
  .sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
