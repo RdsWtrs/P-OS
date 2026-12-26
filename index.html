@@ -367,7 +367,11 @@ function render(){
  document.getElementById('budgetHint').textContent=db.budget?'Budget utilisé : '+Math.round(exp/db.budget*100)+' %':'Définissez votre budget mensuel dans Finance.';
  document.getElementById('dashTasks').innerHTML=db.tasks.filter(t=>!t.done).slice(0,5).map(t=>row(esc(t.name),esc(t.date||'Sans échéance'),`<span class="tag">${esc(t.priority)}</span>`)).join('')||'<div class="empty">Aucune priorité pour le moment.</div>';
  document.getElementById('taskList').innerHTML=db.tasks.map(t=>row(esc(t.name),esc(t.date||'Sans échéance')+' · '+esc(t.priority),`<button onclick="toggleTask('${t.id}')">${t.done?'↶':'✓'}</button><button onclick="editText('tasks','${t.id}','name')">✎</button><button onclick="remove('tasks','${t.id}')">×</button>`,t.done)).join('')||'<div class="empty">Aucune tâche enregistrée.</div>';
-
+document.getElementById('priorityTasks').innerHTML=
+db.tasks.filter(t=>!t.done&&(t.priority==='Haute'||t.priority==='Urgente'))
+.sort((a,b)=>a.priority==='Urgente'?-1:1)
+.map(t=>row(esc(t.name),esc(t.priority)+' · '+esc(t.date||'Sans échéance')))
+.join('')||'<div class="empty">Aucune tâche prioritaire.</div>';
  const now=new Date();
  const localToday=now.getFullYear()+'-'+
  String(now.getMonth()+1).padStart(2,'0')+'-'+
