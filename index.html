@@ -378,7 +378,7 @@ function render(){
  document.getElementById('dayProgress').textContent=progressToday+'%';
  document.getElementById('dayProgressBar').style.width=progressToday+'%';
 
- const todayKey=new Date().toISOString().slice(0,10);
+ const todayKey=localToday;
  const upcoming=db.events.filter(e=>e.date>=todayKey)
  .sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
 
