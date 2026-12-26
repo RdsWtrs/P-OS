@@ -3,120 +3,369 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PERSONAL OS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PERSONAL OS 2.0</title>
 <style>
+:root{
+ --bg:#101017;--panel:#191923;--panel2:#222230;
+ --border:#303040;--text:#f4f2fa;--muted:#9995aa;
+ --accent:#9b82ff;--accent2:#7054d8;
+ --green:#6bd6a3;--red:#ff777e;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#10131a;color:#f4f5f8;font-family:Arial,sans-serif}
-header{padding:25px;background:#191e29;border-bottom:1px solid #303747}
-header h1{margin:0;font-size:25px}
-header p{color:#929caf;margin-bottom:0}
-main{max-width:900px;margin:auto;padding:20px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-button{background:#252d3b;color:white;border:1px solid #394459;padding:12px 15px;border-radius:10px;cursor:pointer}
-button.active{background:#5268df}
-.card{background:#191e29;border:1px solid #303747;border-radius:14px;padding:20px;margin-bottom:15px}
-h2{font-size:21px}
-input{width:100%;padding:13px;border-radius:9px;border:1px solid #394459;background:#10131a;color:white;margin:8px 0}
-.action{background:#5268df;border:0;margin-top:8px}
-.item{padding:12px;border-bottom:1px solid #303747;display:flex;justify-content:space-between;gap:10px}
-small{color:#929caf}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#15151e;border-right:1px solid var(--border);
+ padding:26px 16px;flex-shrink:0}
+.logo{font-size:20px;font-weight:800;letter-spacing:1px;
+ padding:8px 12px 30px}
+.logo span{color:var(--accent)}
+.nav-label{font-size:10px;color:var(--muted);padding:15px 12px 8px;
+ letter-spacing:2px}
+.nav button{width:100%;background:none;border:0;color:var(--muted);
+ padding:13px 14px;text-align:left;border-radius:10px;
+ cursor:pointer;margin:3px 0}
+.nav button:hover,.nav button.active{background:#292438;color:white}
+.nav button.active{border-left:3px solid var(--accent)}
+.nav .ico{display:inline-block;width:29px;color:var(--accent)}
+.side-bottom{margin-top:35px;border-top:1px solid var(--border);
+ padding:20px 10px;color:var(--muted);font-size:12px}
+main{flex:1;min-width:0;padding:30px 4%;max-width:1500px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;
+ gap:15px;margin-bottom:32px}
+.top h1{font-size:26px;margin:0}
+.top p{color:var(--muted);font-size:13px}
+.date{font-size:12px;color:var(--muted);text-align:right}
+.page{display:none}.page.active{display:block}
+h2{font-size:19px;margin:0 0 17px}
+h3{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card{background:var(--panel);border:1px solid var(--border);
+ border-radius:15px;padding:20px;margin-bottom:16px;min-width:0}
+.metric{font-size:27px;font-weight:750;margin:12px 0 5px}
+.muted{color:var(--muted);font-size:12px}
+.metric-icon{color:var(--accent);font-size:20px}
+.columns{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+input,textarea,select{background:#11111a;color:white;border:1px solid var(--border);
+ border-radius:9px;padding:12px;width:100%;margin:5px 0 12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{min-height:110px;resize:vertical}
+label{font-size:12px;color:var(--muted)}
+.btn{background:var(--accent2);color:white;border:0;border-radius:9px;
+ padding:11px 16px;cursor:pointer;font-weight:600}
+.btn:hover{background:#886bf0}
+.btn.secondary{background:var(--panel2);border:1px solid var(--border)}
+.btn.danger{background:#542d38}
+.btn.small{padding:7px 10px;font-size:11px}
+.form-row{display:flex;gap:8px;align-items:center}
+.form-row>*{min-width:0}
+.item{display:flex;align-items:center;gap:10px;padding:13px 0;
+ border-bottom:1px solid var(--border)}
+.item:last-child{border:0}
+.item-main{flex:1;min-width:0}
+.item-main strong{font-size:13px;overflow-wrap:anywhere}
+.item-main small{display:block;color:var(--muted);margin-top:5px}
+.item.done strong{text-decoration:line-through;color:var(--muted)}
+.actions{display:flex;gap:5px}
+.actions button{background:var(--panel2);color:white;border:0;
+ border-radius:7px;padding:6px 9px;cursor:pointer}
+.tag{font-size:10px;background:#342c4d;color:#c5b6ff;
+ border-radius:20px;padding:5px 9px}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
+.progress{height:7px;background:#303040;border-radius:10px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--accent);
+ border-radius:10px}
+.chart{display:flex;align-items:end;gap:10px;height:120px;
+ padding-top:15px}
+.bar{flex:1;background:linear-gradient(#a58aff,#6049a5);
+ border-radius:5px 5px 0 0;min-height:3px}
+.bar-label{font-size:10px;color:var(--muted);text-align:center;margin-top:7px}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.quick button{flex:1;min-width:120px}
+.mobile-menu{display:none}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:25px}
+@media(max-width:850px){
+ .sidebar{width:190px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .columns{grid-template-columns:1fr}
+ main{padding:22px 16px}
+}
+@media(max-width:600px){
+ .app{display:block}
+ .sidebar{width:100%;padding:12px;border-right:0;border-bottom:1px solid var(--border)}
+ .logo{padding:7px 8px 12px}
+ .nav-label,.side-bottom{display:none}
+ .nav{display:flex;overflow-x:auto;gap:4px}
+ .nav button{white-space:nowrap;width:auto;padding:10px}
+ .nav .ico{width:auto;margin-right:5px}
+ main{padding:22px 14px}
+ .top h1{font-size:21px}
+ .grid{gap:9px}
+ .card{padding:14px}
+ .metric{font-size:22px}
+}
 </style>
 </head>
 <body>
-<header>
-<h1>PERSONAL OS</h1>
-<p>Votre espace. Votre organisation.</p>
-</header>
+<div class="app">
+<aside class="sidebar">
+ <div class="logo">PERSONAL <span>OS.</span></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">◈</span>Dashboard</button>
+  <button data-page="tasks"><span class="ico">✓</span>Tasks</button>
+  <button data-page="finance"><span class="ico">€</span>Finance</button>
+  <button data-page="calendar"><span class="ico">▦</span>Calendar</button>
+  <button data-page="projects"><span class="ico">◇</span>Projects</button>
+  <button data-page="notes"><span class="ico">▤</span>Notes</button>
+ </nav>
+ <div class="nav-label">SYSTEM</div>
+ <nav class="nav">
+  <button data-page="settings"><span class="ico">⚙</span>Settings</button>
+ </nav>
+ <div class="side-bottom">PERSONAL OS 2.0<br>Advanced Workspace</div>
+</aside>
 <main>
-<nav>
-<button class="active" onclick="show('home',this)">Accueil</button>
-<button onclick="show('tasks',this)">Tâches</button>
-<button onclick="show('budget',this)">Budget</button>
-<button onclick="show('calendar',this)">Planning</button>
-<button onclick="show('projects',this)">Projets</button>
-</nav>
-<section id="home">
-<div class="card">
-<small>TABLEAU DE BORD</small>
-<h2>Bienvenue dans votre espace.</h2>
-<p>Organisez votre quotidien simplement.</p>
-</div>
-<div class="card">
-<h2>Vos priorités</h2>
-<p id="summary">Commencez par ajouter une tâche.</p>
-</div>
+<header class="top">
+ <div>
+  <h1 id="pageTitle">Dashboard</h1>
+  <p>Votre espace personnel, votre organisation.</p>
+ </div>
+ <div class="date" id="today"></div>
+</header>
+
+<section class="page active" id="dashboard">
+ <div class="grid">
+  <div class="card"><span class="metric-icon">✓</span>
+   <div class="metric" id="taskCount">0</div><div class="muted">Tâches actives</div></div>
+  <div class="card"><span class="metric-icon">€</span>
+   <div class="metric" id="balance">0 €</div><div class="muted">Solde enregistré</div></div>
+  <div class="card"><span class="metric-icon">◇</span>
+   <div class="metric" id="projectCount">0</div><div class="muted">Projets en cours</div></div>
+  <div class="card"><span class="metric-icon">▤</span>
+   <div class="metric" id="noteCount">0</div><div class="muted">Notes enregistrées</div></div>
+ </div>
+ <div class="columns">
+  <div class="card">
+   <h2>Mes priorités</h2>
+   <div id="dashTasks" class="empty">Aucune tâche pour le moment.</div>
+  </div>
+  <div class="card">
+   <h2>Activité financière</h2>
+   <p class="muted">Dépenses enregistrées</p>
+   <div class="metric" id="dashExpenses">0 €</div>
+   <div class="muted">Total des dépenses saisies</div>
+   <br><div class="progress"><span id="budgetProgress" style="width:0%"></span></div>
+   <p class="muted" id="budgetHint">Définissez votre budget mensuel dans Finance.</p>
+  </div>
+ </div>
+ <div class="card">
+  <h2>Accès rapide</h2>
+  <div class="quick">
+   <button class="btn" onclick="navigate('tasks')">+ Nouvelle tâche</button>
+   <button class="btn secondary" onclick="navigate('finance')">+ Dépense</button>
+   <button class="btn secondary" onclick="navigate('notes')">+ Note</button>
+   <button class="btn secondary" onclick="navigate('projects')">+ Projet</button>
+  </div>
+ </div>
 </section>
-<section id="tasks" hidden>
-<div class="card">
-<h2>Mes tâches</h2>
-<input id="taskInput" placeholder="Nouvelle tâche...">
-<button class="action" onclick="add('task')">Ajouter</button>
-<div id="taskList"></div>
-</div>
+
+<section class="page" id="tasks">
+ <div class="card">
+  <h2>Gestion des tâches</h2>
+  <form id="taskForm">
+   <label>Nom de la tâche</label>
+   <input id="taskName" placeholder="Que devez-vous faire ?" required>
+   <div class="form-row">
+    <div style="flex:1"><label>Échéance</label><input id="taskDate" type="date"></div>
+    <div style="flex:1"><label>Priorité</label>
+     <select id="taskPriority"><option>Normale</option><option>Haute</option><option>Urgente</option></select>
+    </div>
+   </div>
+   <button class="btn">Ajouter la tâche</button>
+  </form>
+ </div>
+ <div class="card"><h2>Ma liste</h2><div id="taskList"></div></div>
 </section>
-<section id="budget" hidden>
-<div class="card">
-<h2>Mon budget</h2>
-<input id="budgetInput" type="number" placeholder="Montant en euros">
-<button class="action" onclick="add('budget')">Ajouter une dépense</button>
-<div id="budgetList"></div>
-</div>
+
+<section class="page" id="finance">
+ <div class="grid">
+  <div class="card"><div class="muted">Revenus</div><div class="metric" id="income">0 €</div></div>
+  <div class="card"><div class="muted">Dépenses</div><div class="metric" id="expenses">0 €</div></div>
+  <div class="card"><div class="muted">Solde</div><div class="metric" id="financeBalance">0 €</div></div>
+  <div class="card"><div class="muted">Budget mensuel</div><div class="metric" id="budgetDisplay">Non défini</div></div>
+ </div>
+ <div class="columns">
+  <div class="card">
+   <h2>Nouvelle opération</h2>
+   <form id="financeForm">
+    <label>Description</label><input id="moneyName" placeholder="Courses, salaire..." required>
+    <label>Montant (€)</label><input id="moneyAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+    <label>Type</label>
+    <select id="moneyType"><option value="expense">Dépense</option><option value="income">Revenu</option></select>
+    <button class="btn">Enregistrer</button>
+   </form>
+   <br><label>Objectif de budget mensuel (€)</label>
+   <div class="form-row"><input id="monthlyBudget" type="number" min="0" placeholder="Ex : 500">
+   <button class="btn" type="button" onclick="saveBudget()">Valider</button></div>
+  </div>
+  <div class="card"><h2>Répartition</h2><div id="financeChart" class="empty">Ajoutez vos opérations.</div></div>
+ </div>
+ <div class="card"><h2>Historique</h2><div id="moneyList"></div></div>
 </section>
-<section id="calendar" hidden>
-<div class="card">
-<h2>Mon planning</h2>
-<input id="eventInput" placeholder="Rendez-vous ou événement">
-<input id="eventDate" type="date">
-<button class="action" onclick="add('event')">Ajouter</button>
-<div id="eventList"></div>
-</div>
+
+<section class="page" id="calendar">
+ <div class="card">
+  <h2>Nouvel événement</h2>
+  <form id="eventForm">
+   <label>Événement</label><input id="eventName" placeholder="Rendez-vous, réunion..." required>
+   <label>Date</label><input id="eventDate" type="date" required>
+   <label>Heure</label><input id="eventTime" type="time">
+   <button class="btn">Ajouter au planning</button>
+  </form>
+ </div>
+ <div class="card"><h2>Mon planning</h2><div id="eventList"></div></div>
 </section>
-<section id="projects" hidden>
-<div class="card">
-<h2>Mes projets</h2>
-<input id="projectInput" placeholder="Nom du projet">
-<button class="action" onclick="add('project')">Ajouter un projet</button>
-<div id="projectList"></div>
-</div>
+
+<section class="page" id="projects">
+ <div class="card">
+  <h2>Nouveau projet</h2>
+  <form id="projectForm">
+   <label>Nom du projet</label><input id="projectName" placeholder="Nom du projet..." required>
+   <label>Description</label><textarea id="projectDescription" placeholder="Objectif et détails..."></textarea>
+   <button class="btn">Créer le projet</button>
+  </form>
+ </div>
+ <div class="card"><h2>Mes projets</h2><div id="projectList"></div></div>
 </section>
+
+<section class="page" id="notes">
+ <div class="card">
+  <h2>Nouvelle note</h2>
+  <form id="noteForm">
+   <label>Titre</label><input id="noteTitle" placeholder="Titre de la note" required>
+   <label>Contenu</label><textarea id="noteContent" placeholder="Écrivez ici..."></textarea>
+   <button class="btn">Enregistrer la note</button>
+  </form>
+ </div>
+ <div class="card"><h2>Mes notes</h2><div id="noteList"></div></div>
+</section>
+
+<section class="page" id="settings">
+ <div class="card">
+  <h2>Paramètres du système</h2>
+  <p class="muted">PERSONAL OS 2.0 — Dark Premium</p>
+  <label>Nom de votre espace</label>
+  <input id="workspaceName" placeholder="PERSONAL OS">
+  <button class="btn" onclick="saveWorkspace()">Enregistrer</button>
+ </div>
+ <div class="card">
+  <h2>Vos données</h2>
+  <p class="muted">Vos données sont sauvegardées dans le navigateur de cet appareil.</p>
+  <button class="btn secondary" onclick="exportData()">Exporter mes données (JSON)</button>
+  <br><br>
+  <label>Importer une sauvegarde JSON</label>
+  <input type="file" id="importFile" accept=".json,application/json">
+  <button class="btn secondary" onclick="importData()">Importer</button>
+ </div>
+ <div class="card">
+  <h2>Assistant intelligent</h2>
+  <p class="muted">L'assistant IA connecté sera ajouté dans une prochaine version. Aucun service externe n'est connecté actuellement.</p>
+  <span class="tag">Prévu — Phase 3</span>
+ </div>
+</section>
+<footer>PERSONAL OS · Built for your everyday life.</footer>
 </main>
+</div>
+
 <script>
-const data={task:[],budget:[],event:[],project:[]};
-function show(id,btn){
-document.querySelectorAll('main section').forEach(s=>s.hidden=true);
-document.getElementById(id).hidden=false;
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
+const KEY='personal-os-v2';
+const emptyData={tasks:[],money:[],events:[],projects:[],notes:[],budget:0,workspace:'PERSONAL OS'};
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))||structuredClone(emptyData)}
+catch(e){db=structuredClone(emptyData)}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function money(n){return Number(n||0).toLocaleString('fr-FR',{maximumFractionDigits:2})+' €'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const titles={dashboard:'Dashboard',tasks:'Tasks',finance:'Finance',calendar:'Calendar',projects:'Projects',notes:'Notes',settings:'Settings'};
+function navigate(page){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById(page).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+ document.getElementById('pageTitle').textContent=titles[page];
 }
-function add(type){
-const fields={task:'taskInput',budget:'budgetInput',event:'eventInput',project:'projectInput'};
-const input=document.getElementById(fields[type]);
-const value=input.value.trim();
-if(!value)return;
-let label=value;
-if(type==='event'){
-const date=document.getElementById('eventDate').value;
-label+=(date?' — '+date:'');
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+function remove(type,key){
+ if(!confirm('Supprimer cet élément ?'))return;
+ db[type]=db[type].filter(x=>x.id!==key);save();
 }
-if(type==='budget')label=value+' €';
-data[type].push(label);
-const list=document.getElementById(type+'List');
-const item=document.createElement('div');
-item.className='item';
-const span=document.createElement('span');
-span.textContent=label;
-const del=document.createElement('button');
-del.textContent='×';
-del.onclick=()=>{data[type]=data[type].filter(x=>x!==label);item.remove();update()};
-item.append(span,del);
-list.appendChild(item);
-input.value='';
-update();
+function editText(type,key,field){
+ const obj=db[type].find(x=>x.id===key);if(!obj)return;
+ const v=prompt('Modifier :',obj[field]||'');
+ if(v!==null&&v.trim()){obj[field]=v.trim();save()}
 }
-function update(){
-document.getElementById('summary').textContent=data.task.length+' tâche(s) à traiter · '+data.project.length+' projet(s) en cours.';
+function row(title,sub,buttons='',done=false){
+ return `<div class="item ${done?'done':''}"><div class="item-main"><strong>${title}</strong>${sub?`<small>${sub}</small>`:''}</div>${buttons?`<div class="actions">${buttons}</div>`:''}</div>`;
 }
+function render(){
+ document.getElementById('taskCount').textContent=db.tasks.filter(t=>!t.done).length;
+ document.getElementById('projectCount').textContent=db.projects.length;
+ document.getElementById('noteCount').textContent=db.notes.length;
+ const inc=db.money.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0);
+ const exp=db.money.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);
+ const bal=inc-exp;
+ document.getElementById('balance').textContent=money(bal);
+ document.getElementById('income').textContent=money(inc);
+ document.getElementById('expenses').textContent=money(exp);
+ document.getElementById('financeBalance').textContent=money(bal);
+ document.getElementById('dashExpenses').textContent=money(exp);
+ document.getElementById('budgetDisplay').textContent=db.budget?money(db.budget):'Non défini';
+ document.getElementById('budgetProgress').style.width=db.budget?Math.min(100,exp/db.budget*100)+'%':'0%';
+ document.getElementById('budgetHint').textContent=db.budget?'Budget utilisé : '+Math.round(exp/db.budget*100)+' %':'Définissez votre budget mensuel dans Finance.';
+ document.getElementById('dashTasks').innerHTML=db.tasks.filter(t=>!t.done).slice(0,5).map(t=>row(esc(t.name),esc(t.date||'Sans échéance'),`<span class="tag">${esc(t.priority)}</span>`)).join('')||'<div class="empty">Aucune priorité pour le moment.</div>';
+ document.getElementById('taskList').innerHTML=db.tasks.map(t=>row(esc(t.name),esc(t.date||'Sans échéance')+' · '+esc(t.priority),`<button onclick="toggleTask('${t.id}')">${t.done?'↶':'✓'}</button><button onclick="editText('tasks','${t.id}','name')">✎</button><button onclick="remove('tasks','${t.id}')">×</button>`,t.done)).join('')||'<div class="empty">Aucune tâche enregistrée.</div>';
+ document.getElementById('moneyList').innerHTML=db.money.map(m=>row(esc(m.name),m.type==='income'?'Revenu':'Dépense',`<strong style="color:${m.type==='income'?'var(--green)':'var(--red)'}">${m.type==='income'?'+':'−'}${money(m.amount)}</strong><button onclick="remove('money','${m.id}')">×</button>`)).join('')||'<div class="empty">Aucune opération enregistrée.</div>';
+ document.getElementById('financeChart').innerHTML=`<div class="metric">${money(exp)}</div><p class="muted">Dépenses cumulées</p><div class="progress"><span style="width:${db.budget?Math.min(100,exp/db.budget*100):0}%"></span></div>`;
+ document.getElementById('eventList').innerHTML=[...db.events].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(e=>row(esc(e.name),esc(e.date)+' · '+esc(e.time||'Heure non définie'),`<button onclick="editText('events','${e.id}','name')">✎</button><button onclick="remove('events','${e.id}')">×</button>`)).join('')||'<div class="empty">Aucun événement prévu.</div>';
+ document.getElementById('projectList').innerHTML=db.projects.map(p=>`<div class="item"><div class="item-main"><strong>${esc(p.name)}</strong><small>${esc(p.description)}</small><br><div class="progress"><span style="width:${p.progress}%"></span></div><small>${p.progress}% terminé</small></div><div class="actions"><button onclick="changeProgress('${p.id}')">＋</button><button onclick="editText('projects','${p.id}','name')">✎</button><button onclick="remove('projects','${p.id}')">×</button></div></div>`).join('')||'<div class="empty">Aucun projet créé.</div>';
+ document.getElementById('noteList').innerHTML=db.notes.map(n=>row(esc(n.title),esc(n.content),`<button onclick="editText('notes','${n.id}','content')">✎</button><button onclick="remove('notes','${n.id}')">×</button>`)).join('')||'<div class="empty">Aucune note enregistrée.</div>';
+ document.getElementById('monthlyBudget').value=db.budget||'';
+ document.getElementById('workspaceName').value=db.workspace||'';
+}
+function toggleTask(key){const t=db.tasks.find(x=>x.id===key);if(t){t.done=!t.done;save()}}
+function changeProgress(key){const p=db.projects.find(x=>x.id===key);if(p){p.progress=Math.min(100,p.progress+10);save()}}
+document.getElementById('taskForm').onsubmit=e=>{
+ e.preventDefault();db.tasks.push({id:id(),name:taskName.value.trim(),date:taskDate.value,priority:taskPriority.value,done:false});e.target.reset();save()
+};
+document.getElementById('financeForm').onsubmit=e=>{
+ e.preventDefault();db.money.push({id:id(),name:moneyName.value.trim(),amount:Number(moneyAmount.value),type:moneyType.value});e.target.reset();save()
+};
+document.getElementById('eventForm').onsubmit=e=>{
+ e.preventDefault();db.events.push({id:id(),name:eventName.value.trim(),date:eventDate.value,time:eventTime.value});e.target.reset();save()
+};
+document.getElementById('projectForm').onsubmit=e=>{
+ e.preventDefault();db.projects.push({id:id(),name:projectName.value.trim(),description:projectDescription.value.trim(),progress:0});e.target.reset();save()
+};
+document.getElementById('noteForm').onsubmit=e=>{
+ e.preventDefault();db.notes.push({id:id(),title:noteTitle.value.trim(),content:noteContent.value.trim()});e.target.reset();save()
+};
+function saveBudget(){db.budget=Math.max(0,Number(document.getElementById('monthlyBudget').value)||0);save()}
+function saveWorkspace(){db.workspace=document.getElementById('workspaceName').value.trim()||'PERSONAL OS';document.title=db.workspace;alert('Paramètres enregistrés.')}
+function exportData(){
+ const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='personal-os-backup.json';a.click();URL.revokeObjectURL(a.href)
+}
+function importData(){
+ const f=document.getElementById('importFile').files[0];if(!f)return alert('Choisissez un fichier JSON.');
+ const reader=new FileReader();
+ reader.onload=()=>{try{const d=JSON.parse(reader.result);if(!d||!Array.isArray(d.tasks)||!Array.isArray(d.money))throw Error();db={...emptyData,...d};save();alert('Sauvegarde importée.')}catch(e){alert('Fichier invalide ou incompatible.')}};
+ reader.readAsText(f)
+}
+document.getElementById('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+render();
 </script>
 </body>
 </html>
