@@ -414,6 +414,13 @@ function render(){
  document.getElementById('budgetDisplay').textContent=db.budget?money(db.budget):'Non défini';
  document.getElementById('budgetProgress').style.width=db.budget?Math.min(100,exp/db.budget*100)+'%':'0%';
  document.getElementById('budgetHint').textContent=db.budget?'Budget utilisé : '+Math.round(exp/db.budget*100)+' %':'Définissez votre budget mensuel dans Finance.';
+  if(db.budget && exp>db.budget){
+    document.getElementById('budgetHint').textContent=
+      'ALERTE : budget dépassé de '+money(exp-db.budget);
+    document.getElementById('budgetHint').style.color='#c45b68';
+  }else{
+    document.getElementById('budgetHint').style.color='';
+  }
  document.getElementById('dashTasks').innerHTML=db.tasks.filter(t=>!t.done).slice(0,5).map(t=>row(esc(t.name),esc(t.date||'Sans échéance'),`<span class="tag">${esc(t.priority)}</span>`)).join('')||'<div class="empty">Aucune priorité pour le moment.</div>';
  document.getElementById('taskList').innerHTML=db.tasks.map(t=>row(esc(t.name),esc(t.date||'Sans échéance')+' · '+esc(t.priority),`<button onclick="toggleTask('${t.id}')">${t.done?'↶':'✓'}</button><button onclick="editText('tasks','${t.id}','name')">✎</button><button onclick="remove('tasks','${t.id}')">×</button>`,t.done)).join('')||'<div class="empty">Aucune tâche enregistrée.</div>';
 document.getElementById('priorityTasks').innerHTML=
