@@ -425,7 +425,14 @@ db.tasks.filter(t=>!t.done&&(t.priority==='Haute'||t.priority==='Urgente'))
  const localToday=now.getFullYear()+'-'+
  String(now.getMonth()+1).padStart(2,'0')+'-'+
  String(now.getDate()).padStart(2,'0');
+  const upcomingTasks=db.tasks
+    .filter(t=>!t.done && t.date && t.date>localToday)
+    .sort((a,b)=>a.date.localeCompare(b.date));
 
+  document.getElementById('upcomingTasks').innerHTML=
+    upcomingTasks.slice(0,5).map(t=>
+      row(esc(t.name),esc(t.date),`<span class="tag">${esc(t.priority)}</span>`)
+    ).join('')||'<div class="empty">Aucune tâche à venir.</div>';
  const todayTasks=db.tasks.filter(t=>t.date===localToday);
  const todayEvents=db.events.filter(e=>e.date===localToday);
  const overdue=db.tasks.filter(t=>t.date&&t.date<localToday&&!t.done);
