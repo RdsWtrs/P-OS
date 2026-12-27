@@ -385,6 +385,7 @@ function navigate(page){
  document.getElementById(page).classList.add('active');
  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
  document.getElementById('pageTitle').textContent=titles[page];
+ localStorage.setItem('avenorLastPage',page);
 }
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
 function remove(type,key){
