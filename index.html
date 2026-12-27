@@ -455,10 +455,11 @@ db.tasks.filter(t=>!t.done&&(t.priority==='Haute'||t.priority==='Urgente'))
  .sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
 
  document.getElementById('dashEvents').innerHTML=
- upcoming.slice(0,4).map(e=>row(
- esc(e.name),
- esc(e.date)+' · '+esc(e.time||'Heure non définie')
- )).join('')||'<div class="empty">Aucun rendez-vous à venir.</div>';
+upcoming.slice(0,4).map(e=>row(
+  esc(e.name),
+  esc(e.date)+' · '+esc(e.time||'Heure non définie'),
+  e.date===localToday?'<span class="tag">AUJOURD’HUI</span>':''
+)).join('')||'<div class="empty">Aucun rendez-vous à venir.</div>';
 
  document.getElementById('dashProjects').innerHTML=
  db.projects.slice(0,4).map(p=>`
