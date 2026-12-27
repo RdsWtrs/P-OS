@@ -445,6 +445,8 @@ db.tasks.filter(t=>!t.done&&(t.priority==='Haute'||t.priority==='Urgente'))
  document.getElementById('dayTasks').textContent=todayTasks.length;
  document.getElementById('dayEvents').textContent=todayEvents.length;
  document.getElementById('overdueTasks').textContent=overdue.length;
+   document.getElementById('overdueTasks').style.color=
+    overdue.length>0?'#c45b68':'';
  document.getElementById('dayProgress').textContent=progressToday+'%';
  document.getElementById('dayProgressBar').style.width=progressToday+'%';
 
