@@ -467,7 +467,7 @@ upcoming.slice(0,4).map(e=>row(
  <div class="item-main">
  <strong>${esc(p.name)}</strong>
  <div class="progress"><span style="width:${p.progress}%"></span></div>
- <small>${p.progress}% terminé</small>
+ <small>${p.progress===100?'TERMINÉ':p.progress===0?'NON COMMENCÉ':'EN COURS'} · ${p.progress}% terminé</small>
  </div>
  </div>`).join('')||'<div class="empty">Aucun projet pour le moment.</div>'; 
  document.getElementById('moneyList').innerHTML=db.money.map(m=>row(esc(m.name),m.type==='income'?'Revenu':'Dépense',`<strong style="color:${m.type==='income'?'var(--green)':'var(--red)'}">${m.type==='income'?'+':'−'}${money(m.amount)}</strong><button onclick="remove('money','${m.id}')">×</button>`)).join('')||'<div class="empty">Aucune opération enregistrée.</div>';
