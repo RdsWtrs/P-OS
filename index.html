@@ -517,6 +517,11 @@ function importData(){
 }
 document.getElementById('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 render();
+
+const lastPage = localStorage.getItem('avenorLastPage');
+if(lastPage && document.getElementById(lastPage)){
+ navigate(lastPage);
+}
 </script>
 </body>
 </html>
